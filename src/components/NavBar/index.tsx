@@ -6,82 +6,37 @@ import { useEffect, useState } from "react"
 import PropTypes from "prop-types";
 import Image from "next/image";
 
-function determineColor(state: boolean) {
-    return state ? "black" : "var(--text-red)";
+function createNavItem(name: string, number: string, link: string) {
+    return <p style={{color: "white"}}><b style={{color: "var(--primary"}}>{number}</b> <a href={link}><b>{name}</b></a></p>
 }
 
-function determineLogo(state: boolean) {
-    return state ? "/headerlogo_alt.png" : "/headerlogo.png";
+function insertRedChar(char: string) {
+    return <b style={{color: "var(--primary)"}}>{char}</b>
 }
 
 const NavBar = (props: any) => {
-    const [isAlt, setisAlt] = useState(props.alt);
-    const [navSelected, setNavSelected] = useState(false);
-    const [width, setWidth] = useState(0);
-
-    
-    useEffect(() => {
-        const onScroll = () => {
-            if (Math.floor((globalThis.scrollY + 24) / globalThis.innerHeight) % 2 != 0) {
-                setisAlt(true);
-            } else {
-                setisAlt(false);
-            }
-        }
-        if (props.dynamic) document.addEventListener("scroll", onScroll);
-
-        setWidth(globalThis.innerWidth)
-    }, [isAlt])
-
-    function handleClick() {
-        navSelected ? setNavSelected(false) : setNavSelected(true);
-    }
-
-    function determineContent() {
-        if (width > 414) {
-            return (
-                <div className="nav-links">
-                    <p style={{color: "white"}}><b style={{color: determineColor(isAlt)}}>01.</b> <a href="/#about">About</a></p>
-                    <p style={{color: "white"}}><b style={{color: determineColor(isAlt)}}>02.</b> <a href="/#experience">Experience</a></p>
-                    <p style={{color: "white"}}><b style={{color: determineColor(isAlt)}}>03.</b> <a href="/#projects">Projects</a></p>
-                    <p style={{color: "white"}}><b style={{color: determineColor(isAlt)}}>04.</b> <a href="/#blog-contact">Contact</a></p>
-                    <a href="/resume"><button style={{border: `1px solid ${determineColor(isAlt)}`}}className={`resume-button ${sourceCodePro.className}`}>Resume</button></a>
-                </div>
-            )
-        }
-        else {
-            if (navSelected) {
-                return (
-                    <div className="navbar-mobile">
-                        <FontAwesomeIcon icon={faX} onClick={handleClick} style={{color: determineColor(isAlt)}}className="navbar-mobile-x"/>
-                        <p style={{color: "white"}}><b style={{color: determineColor(isAlt)}}>01.</b> <a href="/#about">About</a></p>
-                        <p style={{color: "white"}}><b style={{color: determineColor(isAlt)}}>02.</b> <a href="/#experience">Experience</a></p>
-                        <p style={{color: "white"}}><b style={{color: determineColor(isAlt)}}>03.</b> <a href="/#projects">Projects</a></p>
-                        <p style={{color: "white"}}><b style={{color: determineColor(isAlt)}}>04.</b> <a href="/#blog-contact">Contact</a></p>
-                        <a href="/resume"><button style={{border: `1px solid ${determineColor(isAlt)}`}}className={`resume-button ${sourceCodePro.className}`}>Resume</button></a>
-                    </div>
-                )
-            }
-            else {
-            return (
-                    <FontAwesomeIcon icon={faBars} onClick={handleClick} style={{color: determineColor(isAlt)}}className="navbar-mobile-bars"/>
-                )
-            }
-        }
-    }
-
     return (
-        <div className={`${sourceCodePro.className} nav container`}>
+        <div className={`${sourceCodePro.className} container flex sticky z-[1] top-2 gap-[30px]`}>
             <a href={'/'}>
                 <Image
-                    src={determineLogo(isAlt)}
-                    width={54}
-                    height={44}
+                    src={"/logov2.png"}
+                    width={50}
+                    height={50}
                     className="header-logo"
                     alt="Site logo"
                 />
             </a>
-            {determineContent()}
+            <div>
+                <p className="text-[0.90rem]" style={{color: "white"}}><b>{insertRedChar("[")}www{insertRedChar(".")}cjcocokrisp{insertRedChar(".")}dev{insertRedChar("]")}</b></p>
+            </div>
+            <div className="flex text-[0.85rem] gap-8 ml-auto">
+                {createNavItem("About", "01.", "/#about")}
+                {createNavItem("Experience", "02.", "/#about")}
+                {createNavItem("Projects", "03.", "/#about")}
+                {createNavItem("Talks", "04.", "/#about")}
+                {createNavItem("Apps", "05.", "/#about")}
+                {createNavItem("Contact", "06.", "/#about")}
+            </div>
         </div>
       );
 }
